@@ -1,0 +1,75 @@
+to the help of this api find the list of all email with messages_id  
+GET https://gmail.googleapis.com/gmail/v1/users/{userId}/messages
+to the help of this api find all email data date then anythings 
+GET https://gmail.googleapis.com/gmail/v1/users/{userId}/messages/{id}
+minimal	Returns only email message ID and labels; does not return the email headers, body, or payload.
+full	Returns the full email message data with body content parsed in the payload field; the raw field is not used. Format cannot be used when accessing the api using the gmail.metadata scope.
+raw	Returns the full email message data with body content in the raw field as a base64url encoded string; the payload field is not used. Format cannot be used when accessing the api using the gmail.metadata scope.
+metadata	Returns only email message ID, labels, and email headers.
+
+
+crete draft 
+POST https://gmail.googleapis.com/upload/gmail/v1/users/{userId}/drafts
+POST https://gmail.googleapis.com/upload/gmail/v1/users/{userId}/drafts
+
+gmail message
+{
+  "id": string,
+  "message": {
+    object (Message)
+  }
+}
+object structure
+{
+  "id": string,
+  "threadId": string,
+  "labelIds": [
+    string
+  ],
+  "snippet": string,
+  "historyId": string,
+  "internalDate": string,
+  "payload": {
+    object (MessagePart)
+  },
+  "sizeEstimate": integer,
+  "raw": string
+}
+
+this is object messagepart
+
+{
+  "partId": string,
+  "mimeType": string,
+  "filename": string,
+  "headers": [
+    {
+      object (Header)
+    }
+  ],
+  "body": {
+    object (MessagePartBody)
+  },
+  "parts": [
+    {
+      object (MessagePart)
+    }
+  ]
+}
+ this is headers object 
+ {
+  "name": string,   name mmeans The name of the header before the : separator. For example, To.
+  "value": string   The value of the header after the : separator. For example, someuser@example.com.
+}
+MessagePartBody
+{
+  "attachmentId": string,
+  "size": integer,
+  "data": string
+}
+this is MessagePart
+
+
+
+
+google_mail_API=GET https://gmail.googleapis.com/gmail/v1/users/{userId}/profile
